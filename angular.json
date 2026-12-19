@@ -32,6 +32,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/slayercalc/",
               "budgets": [
                 {
                   "type": "initial",
