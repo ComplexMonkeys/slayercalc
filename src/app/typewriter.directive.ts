@@ -3,7 +3,6 @@ import { AfterViewInit, Directive, ElementRef, OnDestroy } from '@angular/core';
 // types out the element's text, keeping its markup
 @Directive({
   selector: '[appTypewriter]',
-  standalone: true,
 })
 export class TypewriterDirective implements AfterViewInit, OnDestroy {
   private timer?: ReturnType<typeof setInterval>;
