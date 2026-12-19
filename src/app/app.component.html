@@ -77,7 +77,10 @@
             waiting for input<span aria-hidden="true"
               class="ml-1 inline-block h-[16px] w-[8px] translate-y-[3px] bg-muted motion-safe:animate-blink"></span>
           </p>
-          <ng-container *ngIf="tasksNeeded !== -2">
+          <p *ngIf="tasksNeeded === -3">
+            <span class="text-amber-400">error:</span> choose a slayer master first
+          </p>
+          <ng-container *ngIf="tasksNeeded > -2">
             <ng-container *ngIf="tasksNeeded === 0">
               <p class="mt-2 text-6xl leading-none text-accent">0</p>
               <p class="mt-5 text-neutral-50">You've already reached your goal. Congratulations!</p>

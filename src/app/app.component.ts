@@ -46,6 +46,12 @@ export class AppComponent {
 
   // Calculate remaining tasks to reach slayer point target
   calculate() {
+    // -3 marks a missing master
+    if (!this.master) {
+      this.tasksNeeded = -3;
+      return;
+    }
+
     if (this.master !== 'Turael/Spria') {
       let points = this.points;
       let tasks = this.tasks;
