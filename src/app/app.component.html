@@ -1,90 +1,109 @@
-<header class="text-center text-2xl md:text-4xl text-amber-500 font-extrabold p-3">Slayer reward point
-  calculator</header>
-<div class="flex justify-center mt-8">
-  <div class="w-2/3 md:w-2/3 lg:w-1/3">
-    <form class="text-center">
-      <div class="mb-4">
-        <label class="block text-white text-sm font-bold mb-2" for="currentPoints">
-          Current Slayer Points
-        </label>
-        <input
-          class="shadow appearance-none border rounded w-full md:w-2/3 py-2 px-3 text-black text-center leading-tight focus:outline-none focus:shadow-outline"
-          id="currentPoints" type="number" placeholder="Enter current points" [(ngModel)]="points"
-          [ngModelOptions]="{standalone: true}">
-      </div>
-      <div class="mb-4">
-        <label class="block text-white text-sm font-bold mb-2" for="targetPoints">
-          Target Slayer Points
-        </label>
-        <input
-          class="shadow appearance-none border rounded w-full md:w-2/3 py-2 px-3 text-black text-center leading-tight focus:outline-none focus:shadow-outline"
-          id="targetPoints" type="number" placeholder="Enter target points" [(ngModel)]="target"
-          [ngModelOptions]="{standalone: true}">
-      </div>
-      <div class="mb-4">
-        <label class="block text-white text-sm font-bold mb-2" for="currentStreak">
-          Current Task Streak
-        </label>
-        <input
-          class="shadow appearance-none border rounded w-full md:w-2/3 py-2 px-3 text-black text-center leading-tight focus:outline-none focus:shadow-outline"
-          id="currentStreak" type="number" placeholder="Enter current streak" [(ngModel)]="tasks"
-          [ngModelOptions]="{standalone: true}">
-      </div>
-      <div class="mb-4">
-        <label class="block text-white text-sm font-bold mb-2" for="slayerMaster">
-          Slayer Master
-        </label>
-        <select
-          class="shadow appearance-none border rounded w-full md:w-2/3 py-2 px-3 text-black text-center leading-tight focus:outline-none focus:shadow-outline"
-          id="slayerMaster" [(ngModel)]="master" [ngModelOptions]="{standalone: true}">
-          <option value="Turael/Spria">Turael/Spria</option>
-          <option value="Mazchna">Mazchna</option>
-          <option value="Vannaka">Vannaka</option>
-          <option value="Chaeldar">Chaeldar</option>
-          <option value="Nieve/Steve">Nieve/Steve</option>
-          <option value="Duradel">Duradel</option>
-          <option value="Konar quo Maten">Konar quo Maten</option>
-          <option value="Krystilia">Krystilia</option>
-        </select>
-      </div>
-      <div class="mb-4 flex justify-center items-center">
-        <label class="block text-white text-sm font-bold mr-2" for="eliteWesternProvinces">
-          Elite Western Provinces Diary
-        </label>
-        <label class="switch">
-          <input type="checkbox" [(ngModel)]="eliteWesternProvinces" [ngModelOptions]="{standalone: true}">
-          <span class="slider"></span>
-        </label>
-      </div>
-      <div class="mb-4 flex justify-center items-center">
-        <label class="block text-white text-sm font-bold mr-2" for="eliteKourend">
-          Elite Kourend & Kebos Diary
-        </label>
-        <label class="switch">
-          <input type="checkbox" [(ngModel)]="eliteKourend" [ngModelOptions]="{standalone: true}">
-          <span class="slider"></span>
-        </label>
-      </div>
-      <div class="flex items-center justify-center mb-4">
-        <button
-          class="bg-amber-500 hover:brightness-75 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-          type="button" (click)="calculate()">
-          Calculate
-        </button>
-      </div>
-      <div class="mt-4 text-center" *ngIf="tasksNeeded !== -2">
-        <ng-container *ngIf="tasksNeeded === 0">
-          <p class="text-white text-lg ">You've already reached your goal. Congratulations!</p>
-        </ng-container>
-        <ng-container *ngIf="tasksNeeded !== 0">
-          <ng-container *ngIf="tasksNeeded === -1; else tasksNeededMessage">
-            <p class="text-white text-lg ">These masters <b>do not award slayer points</b> but their assignments <b>do contribute towards your completion streak</b>.</p>
+<div class="flex min-h-screen flex-col">
+  <nav class="border-b border-line">
+    <div class="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-2">
+      <a href="https://verkko.dev/" class="text-base font-bold text-neutral-50">
+        <span class="text-accent">~/</span>verkko.dev<span class="font-normal text-muted">/slayercalc</span>
+        <span aria-hidden="true" class="ml-1 inline-block h-[18px] w-[9px] translate-y-[3px] bg-accent motion-safe:animate-blink"></span>
+      </a>
+      <ul class="flex gap-5">
+        <li><a href="https://verkko.dev/" class="hover:text-neutral-50 hover:underline">verkko.dev</a></li>
+        <li><a href="https://github.com/ComplexMonkeys/slayercalc" class="hover:text-neutral-50 hover:underline">source</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="mx-auto w-full max-w-5xl flex-grow px-6 pt-16">
+    <p class="text-muted"><span class="text-accent">$</span> ./slayercalc --help</p>
+    <h1 class="mt-2 text-xl text-neutral-50">Slayer reward point calculator for Old School RuneScape.</h1>
+
+    <div class="mt-11 grid gap-5 md:grid-cols-2">
+      <form class="rounded-md border border-line">
+        <p class="border-b border-line px-4 py-2.5 text-[13px] text-muted">stdin</p>
+        <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 p-4">
+          <label class="text-muted" for="currentPoints">current points</label>
+          <input class="field" id="currentPoints" type="number" placeholder="Enter current points" [(ngModel)]="points"
+            [ngModelOptions]="{standalone: true}">
+
+          <label class="text-muted" for="targetPoints">target points</label>
+          <input class="field" id="targetPoints" type="number" placeholder="Enter target points" [(ngModel)]="target"
+            [ngModelOptions]="{standalone: true}">
+
+          <label class="text-muted" for="currentStreak">task streak</label>
+          <input class="field" id="currentStreak" type="number" placeholder="Enter current streak" [(ngModel)]="tasks"
+            [ngModelOptions]="{standalone: true}">
+
+          <label class="text-muted" for="slayerMaster">slayer master</label>
+          <select class="field" id="slayerMaster" [(ngModel)]="master" [ngModelOptions]="{standalone: true}">
+            <option value="Turael/Spria">Turael/Spria</option>
+            <option value="Mazchna">Mazchna</option>
+            <option value="Vannaka">Vannaka</option>
+            <option value="Chaeldar">Chaeldar</option>
+            <option value="Nieve/Steve">Nieve/Steve</option>
+            <option value="Duradel">Duradel</option>
+            <option value="Konar quo Maten">Konar quo Maten</option>
+            <option value="Krystilia">Krystilia</option>
+          </select>
+
+          <span class="text-muted">western diary</span>
+          <label class="flex min-h-8 cursor-pointer items-center gap-2">
+            <input class="peer sr-only" type="checkbox" [(ngModel)]="eliteWesternProvinces"
+              [ngModelOptions]="{standalone: true}">
+            <span class="rounded-sm peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-accent"
+              [class.text-accent]="eliteWesternProvinces" [class.text-muted]="!eliteWesternProvinces">{{
+              eliteWesternProvinces ? '[x]' : '[ ]' }}</span>
+            <span [class.text-neutral-50]="eliteWesternProvinces">elite western provinces</span>
+          </label>
+
+          <span class="text-muted">kourend diary</span>
+          <label class="flex min-h-8 cursor-pointer items-center gap-2">
+            <input class="peer sr-only" type="checkbox" [(ngModel)]="eliteKourend" [ngModelOptions]="{standalone: true}">
+            <span class="rounded-sm peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-accent"
+              [class.text-accent]="eliteKourend" [class.text-muted]="!eliteKourend">{{ eliteKourend ? '[x]' : '[ ]' }}</span>
+            <span [class.text-neutral-50]="eliteKourend">elite kourend &amp; kebos</span>
+          </label>
+
+          <button
+            class="col-span-2 mt-1 flex min-h-11 items-center justify-self-start text-accent hover:underline focus:outline-none focus-visible:underline"
+            type="button" (click)="calculate(); run = run + 1">
+            [ calculate ]
+          </button>
+        </div>
+      </form>
+
+      <section class="rounded-md border border-line" aria-live="polite">
+        <p class="border-b border-line px-4 py-2.5 text-[13px] text-muted">stdout</p>
+        <div class="p-4" *ngFor="let r of [run]" appTypewriter>
+          <p *ngIf="tasksNeeded === -2" class="text-muted">
+            waiting for input<span aria-hidden="true"
+              class="ml-1 inline-block h-[16px] w-[8px] translate-y-[3px] bg-muted motion-safe:animate-blink"></span>
+          </p>
+          <ng-container *ngIf="tasksNeeded !== -2">
+            <ng-container *ngIf="tasksNeeded === 0">
+              <p class="mt-2 text-6xl leading-none text-accent">0</p>
+              <p class="mt-5 text-neutral-50">You've already reached your goal. Congratulations!</p>
+            </ng-container>
+            <ng-container *ngIf="tasksNeeded !== 0">
+              <ng-container *ngIf="tasksNeeded === -1; else tasksNeededMessage">
+                <p class="leading-relaxed text-muted">These masters <b class="font-normal text-neutral-50">do not award
+                    slayer points</b> but their assignments <b class="font-normal text-neutral-50">do contribute towards
+                    your completion streak</b>.</p>
+              </ng-container>
+              <ng-template #tasksNeededMessage>
+                <p class="mt-2 text-6xl leading-none text-accent">{{ tasksNeeded }}</p>
+                <p class="mt-5 text-neutral-50">tasks needed</p>
+                <p class="mt-1 text-muted">from {{ this.masterUsed }} to reach the goal</p>
+              </ng-template>
+            </ng-container>
           </ng-container>
-          <ng-template #tasksNeededMessage>
-            <p class="text-white text-lg ">Tasks Needed: {{ tasksNeeded }} from {{ this.masterUsed }} to reach the goal</p>
-          </ng-template>
-        </ng-container>           
-      </div>
-    </form>
-  </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mt-16 border-t border-line">
+    <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-x-6 gap-y-2 px-6 py-5 text-[13px] text-muted">
+      <p>exit 0 · slayercalc</p>
+      <p>not affiliated with Jagex</p>
+    </div>
+  </footer>
 </div>

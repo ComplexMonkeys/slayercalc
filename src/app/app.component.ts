@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TypewriterDirective } from './typewriter.directive';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TypewriterDirective],
   templateUrl: './app.component.html'
 })
 export class AppComponent {
@@ -17,6 +18,8 @@ export class AppComponent {
   eliteWesternProvinces: boolean;
   tasksNeeded: number;
   masterUsed: string;
+  // bumped on every calculate so the output types out again
+  run = 0;
 
   // Store amount of points per master
   masters: { [key: string]: number[] } = {
